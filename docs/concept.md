@@ -5,7 +5,8 @@ Projectname: Video Vault 3000
 ## Goal 
 
 The App should manage and play videofiles. Only selected user including the admin should have access to the videos.
-The whole app is wrapped in a docker container
+
+The whole app is wrapped in a docker container.
 
 ## Web UI
 
@@ -78,7 +79,7 @@ After clicking `play` a movie player screen appears and the movie runs. The user
 - enable/disable subtitle (only if srt file is present)
 - cast using chromecast
 
-Alternativly by hovering over the cover image a play icon appears and the use should able to play the movie through this method.
+Alternativly by hovering over the cover image a play icon appears and the user should able to play the movie through this method.
 
 ### Suppported media files
 
@@ -107,16 +108,16 @@ Here the admin should handle
 - Movies
 - Users
 
-## Handling movies - workflow
+## Handling movies
 
-The goal is to give the user the responsibility over managing movie data such as title, unlike jellyfin where everything comes from imdb via api call.
+The goal is to give the user - mainly the admin - the responsibility over managing movie data such as title, unlike jellyfin where everything comes from imdb via api call.
 
-The source of the videofiles should be anything the user chooses:
+The source of the videofiles should be anything:
 
 - local HDD
 - external HDD or SSD
 
-Initially the user (or admin) shoud defines or choose a root folder where all the categories and movies are located. 
+Initially the user (the admin) should define or choose a root folder where all the categories and movies are located. 
 
 Example
 
@@ -137,6 +138,7 @@ root/
 ### Categories
 
 Every category should have an image which is going to be displayed as a thumbnail as described above. The categories naming convention is displayed in the example above.
+
 If the image does not exists a placeholder should be created and displayed on the categories page.
 
 ### Movies
@@ -177,23 +179,73 @@ This json file contains all information about a movie in the following format
 }
 ```
 
-The json file will be displayed on the single movie page
+The information from the json file will be displayed on the single movie page
 
 ### multiple root folder
 
-Since this app will be a docker container - multiple root folder can be declared. In the docker file these folders
-are simply volume with name.
+Since this app will be a docker container - multiple root folder can be declared. In the docker file these folders are simply volumes with names.
 
 ### Adding categories and movies
 
+Since adding movies is on the file level only the user who has access can proceed the steps described in the next sub chapter.
+
 #### Workflow
+
+**Initial Steps**
 
 1. On the user's operating system (or external HDD) the user creates a root folder and he builds the folder structur as described above and add a movie or multiple movies. 
 
 2. On the web application the user login as an admin , he should go to the categories page and there he select the root folder and then via a button he should synchronize it.
 
-For later if the user wants to add more movies in the same root then its enough to do step 2. Otherwise if he wishes to create another root folder then he should proceed with step 1 and 2.
+**Adding Movies**
 
-In the docker container the Web app should recognozed the source of the folders as it was defined as a volume in the docker file
+For adding a movie, the user should rip first the blu-ray or dvd copies the .mkv file and paste it
+to the target `category/genre/movies/movie_title/movie_title.mkv`. 
 
-After synchronizing the categories and movie respectively are immediately visible
+Once this step is done, the user goes to to the categories page, select the category, where the movie was pasted before, and synchronize it.
+
+Through the docker container the web app should recognized the source of the folders as it was defined as a volume in the docker file.
+
+After synchronizing the categories and movie respectively are immediately visible.
+
+## Managing User
+
+Initially the admin already exists with the initial credentials
+
+```
+user: admin
+password: admin
+```
+
+The initial admin can of course change his password later.
+
+The password is encrypted through SHA-256 hash
+
+For the sake of simplicity there should be either **Admin** or **view-only user**
+
+Admin can do everything: Add categories, synhronize movies,view users, add users, delete users
+
+The view-only user can only see and play the movies and can update his user profile. 
+
+The admin adds a user and set an intial password which the view-only user can change it later.
+
+## Out of scope
+
+UI for managing the movie details such as title or plot. The goal is to create a simple system
+where the user should handle it manually on the file level e. g.
+
+- Update / Edit film json
+- Adding images for movie cover
+- Adding Videos
+- Adding Subtitle file
+
+
+No Api calls to either imdb.com or themoviedatabase.com
+
+## Techstack
+
+A docker container contains of 
+
+- nextjs
+- sqlite for the user management
+- Styling using material UI
