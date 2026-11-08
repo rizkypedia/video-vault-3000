@@ -84,7 +84,7 @@ Missing or unreadable artwork displays a placeholder. Missing subtitles disable 
 | Field | Type | Meaning |
 | --- | --- | --- |
 | `title` | string | Display title; absent or empty title falls back to the folder name. |
-| `writer` | string | Writer information. |
+| `writer` | string array | Writer names. |
 | `director` | string | Director information. |
 | `year` | integer | Release year. |
 | `genres` | string array | Genres. |
@@ -97,6 +97,7 @@ Example:
 ```json
 {
   "title": "Example Movie",
+  "writer": ["Writer One", "Writer Two"],
   "director": "Example Director",
   "year": 2020,
   "genres": ["Adventure"],

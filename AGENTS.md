@@ -15,6 +15,11 @@
 - Handle errors explicitly.
 - Avoid duplicating existing logic.
 - Do not introduce unrelated changes.
+- Follow the repository's ESLint flat configuration and Prettier configuration for all TypeScript and TSX code.
+- Write readable, expanded code: use two-space indentation, semicolons, single quotes, trailing commas, and a 100-character print width. Use braces around control flow and one variable declaration per statement; do not compress multiple statements onto one line.
+- Follow the configured TypeScript and React Hooks rules, use consistent type imports, and handle promises explicitly.
+- Run `npm run lint` and `npm run format:check` before finishing code changes. Resolve all lint errors and warnings; do not disable rules to bypass failures.
+- Use `npm run lint:fix` for automatic lint fixes and `npm run format` for formatting, then rerun the checks.
 
 
 ## Developing with React / Vue / Typescript

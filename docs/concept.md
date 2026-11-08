@@ -97,7 +97,7 @@ Artwork, subtitles, and metadata are optional. Missing or unreadable artwork use
 | Field | Type |
 | --- | --- |
 | `title` | string |
-| `writer` | string |
+| `writer` | string array |
 | `director` | string |
 | `year` | integer |
 | `genres` | string array |
@@ -110,6 +110,7 @@ Example:
 ```json
 {
   "title": "Example Movie",
+  "writer": ["Writer One", "Writer Two"],
   "year": 2020,
   "genres": ["Adventure"],
   "length": 120

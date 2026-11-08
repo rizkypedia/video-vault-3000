@@ -1,0 +1,24 @@
+services:
+  vault:
+    build: .
+    ports:
+      - '${LAN_BIND_IP:-127.0.0.1}:3000:3000'
+    environment:
+      DATA_DIR: /data
+      CONVERSION_DIR: /conversion
+      MEDIA_ROOTS: '[{"id":"videos","label":"Videos","path":"/media/videos"}]'
+      MAX_CONVERSIONS: ${MAX_CONVERSIONS:-2}
+      MAX_TEMP_BYTES: ${MAX_TEMP_BYTES:-10737418240}
+    volumes:
+      - vault-data:/data
+      - vault-conversion:/conversion
+      - type: bind
+        source: ${VIDEO_SOURCE:-${HOME}/Videos}
+        target: /media/videos
+        read_only: true
+        bind:
+          create_host_path: false
+    restart: unless-stopped
+volumes:
+  vault-data:
+  vault-conversion:
