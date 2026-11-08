@@ -1,0 +1,18 @@
+{
+  "title": "Night of the living dead",
+  "director": "George A. Romero",
+  "writer": ["George A. Romero", "John A. Russo"],
+  "year": 1968,
+  "genres": ["Horror", "Suspense", "Zombies"],
+  "length": 95,
+  "plot": "A group of people are trapped in a farmhouse by a horde of zombies. As they struggle to survive, tensions rise and secrets are revealed, leading to a shocking conclusion.",
+  "cast": [
+    "Duane Jones",
+    "Judith O'Dea",
+    "Karl Hardman",
+    "Marilyn Eastman",
+    "Keith Wayne",
+    "Kyra Schon",
+    "Russell Streiner"
+  ]
+}
