@@ -19,6 +19,24 @@ export async function safeFile(rootId: string, relative: string) {
   return actual;
 }
 
+export async function artworkFile(rootId: string, stem: string) {
+  for (const extension of ['jpeg', 'jpg', 'png']) {
+    try {
+      const file = await safeFile(rootId, `${stem}.${extension}`);
+      if (!(await fs.stat(file)).isFile()) {
+        continue;
+      }
+      await fs.access(file, fs.constants.R_OK);
+      return file;
+    } catch (error) {
+      if ((error as NodeJS.ErrnoException).code !== 'ENOENT') {
+        throw error;
+      }
+    }
+  }
+  throw new AppError('Artwork unavailable', 404);
+}
+
 export const movies = repository.movies;
 
 export function movie(id: string) {
@@ -30,7 +48,7 @@ export function movie(id: string) {
 }
 
 export const categories = repository.categories;
-const extensions = new Set(['mkv', 'mpeg', 'wmv', 'flv', 'm4v', 'mp4']);
+const extensions = new Set(['mkv', 'mpeg', 'wmv', 'flv', 'm4v', 'mp4', 'avi']);
 
 export async function synchronize(rootId: string, category?: string) {
   const root = roots().find((r) => r.id === rootId);

@@ -356,3 +356,43 @@ void test('concurrent setup and last administrator mutations are serialized acro
   assert.equal(JSON.parse(persisted.stdout).length, 1);
   assert.equal(JSON.parse(persisted.stdout)[0].role, 'admin');
 });
+
+void test('AVI scanning and JPEG, JPG, PNG artwork serving use deterministic precedence', async () => {
+  const category = 'Artwork';
+  const folder = path.join(root, category, 'movies', 'Avi');
+  await fs.mkdir(folder, { recursive: true });
+  await fs.writeFile(path.join(folder, 'Avi.AVI'), 'video');
+  const result = await catalog.synchronize('test', category);
+  assert.equal(result.added, 1);
+  const movie = catalog.movies().find((item) => item.category === category)!;
+  assert.equal(movie.video, 'Avi.AVI');
+  const categoryId = catalog.categories().find((item) => item.name === category)!.id;
+  const token = accounts.login('admin', 'very-secret-password');
+  const request = (id: string, isCategory = false) =>
+    handler(
+      new Request(
+        `http://localhost/api/art?id=${encodeURIComponent(id)}${isCategory ? '&category=1' : ''}`,
+        { headers: { cookie: 'vault=' + token } },
+      ),
+    );
+  assert.equal((await request(movie.id)).status, 404);
+  for (const extension of ['png', 'jpg', 'jpeg']) {
+    for (const [stem, id, isCategory] of [
+      [path.join(folder, 'Avi_cover'), movie.id, false],
+      [path.join(root, category, `${category}_image`), String(categoryId), true],
+    ] as const) {
+      await fs.writeFile(`${stem}.${extension}`, extension);
+      const response = await request(id, isCategory);
+      assert.equal(response.status, 200);
+      assert.equal(
+        response.headers.get('Content-Type'),
+        extension === 'png' ? 'image/png' : 'image/jpeg',
+      );
+      assert.equal(await response.text(), extension);
+    }
+  }
+  await fs.writeFile(path.join(folder, 'Avi.mp4'), 'duplicate');
+  const duplicate = await catalog.synchronize('test', category);
+  assert.equal(duplicate.skipped, 1);
+  assert.equal(duplicate.removed, 1);
+});

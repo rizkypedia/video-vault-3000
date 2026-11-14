@@ -140,18 +140,21 @@ export async function handler(req: Request) {
           throw new AppError('Category not found', 404);
         }
         root = c.root as string;
-        relative = path.join(c.name as string, `${c.name}_image.jpeg`);
+        relative = path.join(c.name as string, `${c.name}_image`);
       } else {
         const m = catalog.movie(id);
         root = m.root;
         relative = path.join(
           m.folder,
-          `${path.basename(m.folder)}_${route === 'art' ? 'cover.jpeg' : 'subtitle.srt'}`,
+          `${path.basename(m.folder)}_${route === 'art' ? 'cover' : 'subtitle.srt'}`,
         );
       }
       let file: string;
       try {
-        file = await catalog.safeFile(root, relative);
+        file =
+          route === 'art'
+            ? await catalog.artworkFile(root, relative)
+            : await catalog.safeFile(root, relative);
       } catch {
         throw new AppError(route === 'art' ? 'Artwork unavailable' : 'Subtitles unavailable', 404);
       }
@@ -164,7 +167,7 @@ export async function handler(req: Request) {
           throw new AppError('Subtitle error: invalid SRT; video can still play', 422);
         }
       }
-      return await stream(req, file, 'image/jpeg');
+      return await stream(req, file, path.extname(file) === '.png' ? 'image/png' : 'image/jpeg');
     }
     throw new AppError('Not found', 404);
   } catch (e) {

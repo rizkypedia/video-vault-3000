@@ -58,6 +58,12 @@ try {
     await new Promise((r) => setTimeout(r, 250));
   }
   assert.ok(available, 'Server did not become ready: ' + logs);
+  const html = await (await fetch(origin)).text();
+  const head = html.split('</head>')[0];
+  const body = html.slice(html.indexOf('<body'));
+  assert.match(head, /<style data-emotion="mui-global /);
+  assert.match(head, /<style data-emotion="mui /);
+  assert.doesNotMatch(body, /<style data-emotion=/);
   await assert.rejects(fs.stat(abandoned));
   assert.equal((await request('library')).status, 401);
   let r = await request('setup', {

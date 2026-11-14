@@ -36,7 +36,7 @@ The host home directory is resolved by Compose. A missing source is an error (`c
 
 ## Media
 
-Exact layout: `root/category/movies/movie/movie.mp4`, with optional `movie_info.json`, `movie_cover.jpeg`, `movie_subtitle.srt`; category artwork is `category_image.jpeg`. Supported extensions: mkv, mpeg, wmv, flv, m4v, mp4. Writer, cast and genres are arrays of strings. Refer to `docs/spec.md` for validation rules. Unavailable roots fail scans without replacing the catalog; invalid individual movies are skipped and reported.
+Exact layout: `root/category/movies/movie/movie.mp4`, with optional `movie_info.json`, `movie_cover.jpeg`, `movie_subtitle.srt`; category artwork is `category_image.jpeg`. Supported extensions: mkv, mpeg, wmv, flv, m4v, mp4, avi. Writer, cast and genres are arrays of strings. Refer to `docs/spec.md` for validation rules. Unavailable roots fail scans without replacing the catalog; invalid individual movies are skipped and reported.
 
 ### Concrete folder example
 
@@ -54,7 +54,7 @@ For **Night of the Living Dead**, the default host folder can look like this:
             └── Night-of-the-living-dead_subtitle.srt
 ```
 
-Only the video is required. Artwork, metadata, and subtitles are optional. Filenames are case-sensitive and must match the category or movie folder exactly. Use `_cover.jpeg` for the movie cover and `_image.jpeg` for category artwork, including the `.jpeg` extension. Each movie folder must contain exactly one supported video whose basename matches the folder.
+Only the video is required. Artwork, metadata, and subtitles are optional. Filenames are case-sensitive and must match the category or movie folder exactly. Use `_cover.jpeg` for the movie cover and `_image.jpeg` for category artwork, with a `.jpeg`, `.jpg`, or `.png` extension. When multiple artwork formats exist, `.jpeg` takes priority, followed by `.jpg` and `.png`. Each movie folder must contain exactly one supported video whose basename matches the folder.
 
 ### Adding or editing movie metadata
 

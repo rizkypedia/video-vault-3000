@@ -69,7 +69,7 @@ Required structure:
         <movie>_info.json
 ```
 
-All filename stems must match their containing category or movie folder exactly. Flexible filenames, alternate artwork extensions, and alternate directory layouts are unsupported. Artwork, subtitles, and metadata are optional. Supported video extensions are `mkv`, `mpeg`, `wmv`, `flv`, `m4v`, and `mp4`.
+All filename stems must match their containing category or movie folder exactly. Artwork supports `.jpeg`, `.jpg`, and `.png`, in that priority order when multiple formats exist. Flexible filename stems and alternate directory layouts are unsupported. Artwork, subtitles, and metadata are optional. Supported video extensions are `mkv`, `mpeg`, `wmv`, `flv`, `m4v`, `mp4`, and `avi`.
 
 The default `~/Videos` root and every additional root must follow this same structure. For example, `~/Videos/adventure/movies/example/example.mkv` maps to `/media/videos/adventure/movies/example/example.mkv` inside the container. Loose video files directly in `~/Videos` are not indexed as movies. Initial indexing requires an administrator to click **Synchronize**, just like subsequent updates.
 
